@@ -1,0 +1,18 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <div class="avatar">{{ user.username|slice:":1"|upper }}</div>
+    <h1>Welcome, {{ user.username }}</h1>
+    <p class="subtitle">Employee Management Dashboard</p>
+
+    <p class="success">You are successfully logged in.</p>
+
+    <a href="/employees/list/" class="btn btn-gap">View Employees</a>
+
+    <form method="POST" action="{% url 'account_logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline">Logout</button>
+    </form>
+{% endblock %}

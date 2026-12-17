@@ -1,0 +1,21 @@
+{% extends "accounts/base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+    <h1>Create account</h1>
+    <p class="subtitle">Register to get started</p>
+
+    <form method="POST" novalidate>
+        {% csrf_token %}
+
+        {% include "accounts/_form_fields.html" %}
+
+        <button type="submit" class="btn">Register</button>
+    </form>
+
+    <p class="switch">
+        Already have an account?
+        <a href="{% url 'account_login' %}">Login</a>
+    </p>
+{% endblock %}

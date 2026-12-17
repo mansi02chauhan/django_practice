@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Employee Management{% endblock %}</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #d1d5db;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #f5f3ff 100%);
+        }
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 36px 32px;
+            box-shadow: 0 20px 40px rgba(79, 70, 229, .12), 0 2px 6px rgba(0, 0, 0, .05);
+        }
+        .brand {
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        h1 { margin: 0 0 6px; text-align: center; font-size: 26px; }
+        .subtitle { margin: 0 0 24px; text-align: center; color: var(--muted); font-size: 14px; }
+        .field { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+        input[type=text], input[type=password], input[type=email] {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            transition: border-color .15s, box-shadow .15s;
+        }
+        input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, .15); }
+        .field.has-error input { border-color: var(--danger); }
+        .help { margin: 6px 0 0; padding-left: 18px; font-size: 12px; color: var(--muted); }
+        .help li { margin-bottom: 2px; }
+        .error { margin: 6px 0 0; font-size: 13px; color: var(--danger); }
+        .alert {
+            margin-bottom: 18px;
+            padding: 10px 14px;
+            font-size: 14px;
+            color: var(--danger);
+            background: var(--danger-bg);
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            color: #fff;
+            background: var(--primary);
+            border: 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background .15s, transform .05s;
+        }
+        .btn:hover { background: var(--primary-dark); }
+        .btn:active { transform: translateY(1px); }
+        .btn-outline { color: var(--primary); background: #fff; border: 1px solid var(--primary); }
+        .btn-outline:hover { color: #fff; }
+        .btn-gap { margin-bottom: 12px; }
+        .switch { margin: 22px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+        .switch a { color: var(--primary); font-weight: 600; text-decoration: none; }
+        .switch a:hover { text-decoration: underline; }
+        .avatar {
+            width: 64px; height: 64px; margin: 0 auto 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px; font-weight: 700; color: #fff;
+            background: var(--primary); border-radius: 50%;
+        }
+        .success {
+            margin: 0 0 24px; padding: 10px 14px; text-align: center; font-size: 14px;
+            color: #166534; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="brand">Employee Management System</div>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
